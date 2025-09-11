@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 128
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -84,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -112,19 +112,19 @@ TextureImporter:
       name: Doraemon-Right-Animated_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 127
-        width: 114
-        height: 122
+        x: 0
+        y: 128
+        width: 128
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5029493a36615c150800000000000000
-      internalID: 5892140304686158341
+      spriteID: bf40c1a236072264c8d3856ae707fd89
+      internalID: 313780190
       vertices: []
       indices: 
       edges: []
@@ -133,19 +133,19 @@ TextureImporter:
       name: Doraemon-Right-Animated_1
       rect:
         serializedVersion: 2
-        x: 135
-        y: 127
-        width: 114
-        height: 122
+        x: 128
+        y: 128
+        width: 128
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 09781778081220050800000000000000
-      internalID: 5765207308899551120
+      spriteID: 49c9f05ca07216647b75dfb0fa831c43
+      internalID: -1375286878
       vertices: []
       indices: 
       edges: []
@@ -154,19 +154,19 @@ TextureImporter:
       name: Doraemon-Right-Animated_2
       rect:
         serializedVersion: 2
-        x: 263
-        y: 127
-        width: 114
-        height: 122
+        x: 256
+        y: 128
+        width: 128
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9510edf1f5ee2d260800000000000000
-      internalID: 7121016053150122329
+      spriteID: 044d31fdc1da3b0438f28c99f339f1d3
+      internalID: 1146546396
       vertices: []
       indices: 
       edges: []
@@ -175,19 +175,19 @@ TextureImporter:
       name: Doraemon-Right-Animated_3
       rect:
         serializedVersion: 2
-        x: 7
+        x: 0
         y: 0
-        width: 114
-        height: 121
+        width: 128
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 25ba82d1dc3242c80800000000000000
-      internalID: -8348508445373584558
+      spriteID: c3cbfe0a23f99674581917acd972c860
+      internalID: 733796442
       vertices: []
       indices: 
       edges: []
@@ -195,14 +195,18 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: de4d1b6667aec734098204235336a327
     internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Doraemon-Right-Animated_0: 313780190
+      Doraemon-Right-Animated_1: -1375286878
+      Doraemon-Right-Animated_2: 1146546396
+      Doraemon-Right-Animated_3: 733796442
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

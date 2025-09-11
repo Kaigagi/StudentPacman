@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BluMouse
+  m_Controller: {fileID: 9100000, guid: bc7f5c642c39f8949bbf18446d4c0a7d, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: b61d827239fd8eb45b643b0905551af4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 15de12afa8243fa4babc77845872b30e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: dd5f82f6e94c5dd438879dd12ea56e25, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6a70bc7cddd45b649b7cb99502a1bc6a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d075b2045b4c7394d877d5b1827f91fa, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 70b4c975fe0a7f74f94b59f1f5c24170, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 8e2a600c9eb696948ab5f76218921ddb, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 7a3a02de67a1df048ba7498290bcac35, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: fb49652dc4318504a9cbe61df32fab85, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8cfd7af435fc8b4419975e416df248e9, type: 2}
