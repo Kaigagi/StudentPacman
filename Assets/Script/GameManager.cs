@@ -19,6 +19,8 @@ public class GameManager : MonoBehaviour
         GameObject gridGO = new GameObject("GeneratedLevel");
         Grid grid = gridGO.AddComponent<Grid>();
         
+        levelGenerator.Grid = grid;
+        
         grid.cellLayout = GridLayout.CellLayout.Rectangle;
         grid.cellSize = new Vector3(1, 1, 0);
         

@@ -12,7 +12,15 @@ public class LevelGenerator : MonoBehaviour
     public Tilemap Road { get; set; }
     public Tilemap Other { get; set; }
 
-    private RuleTile RuleTile;
+    public Grid Grid { get; set; }
+
+    [SerializeField] private RuleTile OuterWallRuleTile;
+    [SerializeField] private RuleTile InnerWallRuleTile;
+    [SerializeField] private RuleTile DoorWallRuleTile;
+    [SerializeField] private Tile EmptyRoadTile;
+    [SerializeField] private Tile PelletRoadTile;
+    [SerializeField] private Tile TJunction;
+    
     
     private int[,] levelMap =
     {
@@ -32,10 +40,66 @@ public class LevelGenerator : MonoBehaviour
         {2,2,2,2,2,1,5,3,3,0,4,0,0,0},
         {0,0,0,0,0,0,5,0,0,0,4,0,0,0},
     };
-    
-    void Start()
+
+    public void PlaceTileAt(int row, int col)
     {
-        // Optional: assign dynamically here if needed
+        // Get the value from levelMap
+        int value = levelMap[row, col];
+
+        // Convert to cell position in the Tilemap (x = col, y = -row to keep top-left origin)
+        Vector3Int cellPos = new Vector3Int(col, -row, 0);
+
+        switch (value)
+        {
+            case 0:
+            case 6: // both 0 and 6 are EmptyRoadTile
+                if (Road != null)
+                    Road.SetTile(cellPos, EmptyRoadTile);
+                break;
+
+            case 1:
+            case 2: // OuterWall
+                if (OuterWall != null)
+                    OuterWall.SetTile(cellPos, OuterWallRuleTile);
+                break;
+
+            case 3:
+            case 4: // InnerWall
+                if (InnerWall != null)
+                    InnerWall.SetTile(cellPos, InnerWallRuleTile);
+                break;
+
+            case 5: // PelletRoad
+                if (Road != null)
+                    Road.SetTile(cellPos, PelletRoadTile);
+                break;
+
+            case 7: // TJunction
+                if (Other != null)
+                    Other.SetTile(cellPos, TJunction);
+                break;
+
+            case 8: // Door
+                if (Door != null)
+                    Door.SetTile(cellPos, DoorWallRuleTile);
+                break;
+
+            default:
+                Debug.LogWarning($"Unknown levelMap value {value} at ({row},{col})");
+                break;
+        }
+    }
+
+    void Start()
+    {   
+        //generate first quarter
+        for (int row = 0; row < levelMap.GetLength(0); row++)
+        {
+            for (int col = 0; col < levelMap.GetLength(1); col++)
+            {
+                PlaceTileAt(row, col);
+            }
+        }
     }
 
     void Update()
