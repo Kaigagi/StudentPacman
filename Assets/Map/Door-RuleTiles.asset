@@ -18,7 +18,7 @@ MonoBehaviour:
   m_TilingRules:
   - m_Id: 0
     m_Sprites:
-    - {fileID: -663779007, guid: 638c4f9ba4a1f5d48b83ebb42716b58c, type: 3}
+    - {fileID: -1577112429, guid: 837b1247e5912cf4ea1347f86725d801, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
