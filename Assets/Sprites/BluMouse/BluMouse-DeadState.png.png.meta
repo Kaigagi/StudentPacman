@@ -130,7 +130,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      BluMouse-DeadState.png_0: 1613492137927799749
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

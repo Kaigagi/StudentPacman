@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f6a0047f4e1c3f4468280f886efa673b
+guid: 638c4f9ba4a1f5d48b83ebb42716b58c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 551104244794778101
-    second: MapTiles (1)_0
+      213: 5208536220226527077
+    second: MapTiles-Updated (3)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MapTiles (1)_0
+      name: MapTiles-Updated (3)_0
       rect:
         serializedVersion: 2
         x: 0
@@ -114,14 +114,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5f1e339046ae5a700800000000000000
-      internalID: 551104244794778101
+      spriteID: 56f9b56a810784840800000000000000
+      internalID: 5208536220226527077
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MapTiles (1)_1
+      name: MapTiles-Updated (3)_1
       rect:
         serializedVersion: 2
         x: 128
@@ -135,14 +135,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2ba0a5a7a95ea7e428522a9a262991b7
-      internalID: -1442173240
+      spriteID: 647ae020e9fdf9c4681a566ff6ab8ed5
+      internalID: 1278351409
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MapTiles (1)_2
+      name: MapTiles-Updated (3)_2
       rect:
         serializedVersion: 2
         x: 256
@@ -156,14 +156,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3209d0f7ca209b41aed5f625d36472d
-      internalID: -1061698860
+      spriteID: 153ff34bc98d34443a12e5d72b348886
+      internalID: -115404572
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MapTiles (1)_3
+      name: MapTiles-Updated (3)_3
       rect:
         serializedVersion: 2
         x: 384
@@ -177,14 +177,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b879d5cf9601a948aef5e2701495bf4
-      internalID: -1951216198
+      spriteID: a552279f3eec29d46b6eea6b83cffc93
+      internalID: -1683659081
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MapTiles (1)_4
+      name: MapTiles-Updated (3)_4
       rect:
         serializedVersion: 2
         x: 512
@@ -198,14 +198,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 74cb59a916b4cf74aaa13ae25fef24b8
-      internalID: 447247693
+      spriteID: 006262b45ff01f449a389dafa38ac146
+      internalID: -1874698430
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MapTiles (1)_5
+      name: MapTiles-Updated (3)_5
       rect:
         serializedVersion: 2
         x: 640
@@ -219,14 +219,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e62ac203fb429aa41a22e3fc12b76d9e
-      internalID: 1617064581
+      spriteID: ce95cf4843d13554aae124cbaa653290
+      internalID: -2078887376
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MapTiles (1)_6
+      name: MapTiles-Updated (3)_6
       rect:
         serializedVersion: 2
         x: 768
@@ -240,14 +240,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5acb190be1c8314484146dac2f9b9b6
-      internalID: 26038394
+      spriteID: 98110d72b43a7984db1fbf74619baea9
+      internalID: -1895311799
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MapTiles (1)_7
+      name: MapTiles-Updated (3)_7
       rect:
         serializedVersion: 2
         x: 896
@@ -261,29 +261,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b0deee791beebcc4da85bdb0cfe39451
-      internalID: 845546995
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MapTiles (1)_8
-      rect:
-        serializedVersion: 2
-        x: 1024
-        y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a57d316cd7226ed4c842ef03d06d9b6b
-      internalID: -864557842
+      spriteID: 5f956a82148428e4cbbf80f3d955b747
+      internalID: -663779007
       vertices: []
       indices: 
       edges: []
@@ -291,7 +270,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 2174c6b4b44132045a5768e48899d1dc
+    spriteID: 8ac734709af5302438401a9122733539
     internalID: 0
     vertices: []
     indices: 
@@ -299,15 +278,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      MapTiles (1)_0: 551104244794778101
-      MapTiles (1)_1: -1442173240
-      MapTiles (1)_2: -1061698860
-      MapTiles (1)_3: -1951216198
-      MapTiles (1)_4: 447247693
-      MapTiles (1)_5: 1617064581
-      MapTiles (1)_6: 26038394
-      MapTiles (1)_7: 845546995
-      MapTiles (1)_8: -864557842
+      MapTiles-Updated (3)_0: 5208536220226527077
+      MapTiles-Updated (3)_1: 1278351409
+      MapTiles-Updated (3)_2: -115404572
+      MapTiles-Updated (3)_3: -1683659081
+      MapTiles-Updated (3)_4: -1874698430
+      MapTiles-Updated (3)_5: -2078887376
+      MapTiles-Updated (3)_6: -1895311799
+      MapTiles-Updated (3)_7: -663779007
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
