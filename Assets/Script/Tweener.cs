@@ -45,7 +45,7 @@ public class Tweener : MonoBehaviour
         if (Vector3.Distance(activeTweens[currentPosIndex].Target.position, activeTweens[currentPosIndex].EndPos) > 0.1f)
         {
             activeTweens[currentPosIndex].Target.position = Vector3.Lerp(activeTweens[currentPosIndex].StartPos,
-                activeTweens[currentPosIndex].EndPos, EaseInCubic(activeTweens[currentPosIndex].StartTime,
+                activeTweens[currentPosIndex].EndPos, LinearMovement(activeTweens[currentPosIndex].StartTime,
                     activeTweens[currentPosIndex].Duration));
         }
         else
@@ -70,10 +70,10 @@ public class Tweener : MonoBehaviour
         return false;
     }
 
-    private float EaseInCubic(float start, float duration)
+    private float LinearMovement(float start, float duration)
     {
         float x = (Time.time - start) / duration;
-        return x * x * x;
+        return x;
     }
     
     public bool AddTween(Transform targetObject,
