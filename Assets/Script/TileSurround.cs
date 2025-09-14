@@ -1,5 +1,8 @@
 ﻿namespace Script
 {
+    /***
+     * Store surrounding tiles
+     */
     public class TileSurround
     {
         public int Top { get; private set; }

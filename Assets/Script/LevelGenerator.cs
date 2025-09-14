@@ -8,7 +8,8 @@ public class LevelGenerator : MonoBehaviour
 {
     public Tilemap TileMap { get; set; }
     public Grid Grid { get; set; }
-
+    
+    //Tiles
     [SerializeField] private Tile OuterCorner;
     [SerializeField] private Tile OuterWall;
     [SerializeField] private Tile InnerCorner;
@@ -17,6 +18,8 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField] private Tile EmptyRoadTile;
     [SerializeField] private Tile PelletRoadTile;
     [SerializeField] private Tile TJunction;
+    
+    //Power Pellet prefabs because power pellet has animation, so I think it's better using game object instead of tile
     [SerializeField] private GameObject powerPellet;
     
     private int[,] levelMap =
@@ -37,7 +40,8 @@ public class LevelGenerator : MonoBehaviour
         {2,2,2,2,2,1,5,3,3,0,4,0,0,0},
         {0,0,0,0,0,0,5,0,0,0,4,0,0,0},
     };
-
+    
+    //Full map after mirror the first quarter
     private int[,] fullMap;
     
     //First generate full map from 1 quarter
@@ -67,6 +71,9 @@ public class LevelGenerator : MonoBehaviour
         }
     }
     
+    /***
+     * Generate the full map based on first quarter
+     */
     private int[,] GenerateFullMap(int[,] quarter)
     {
         int rows = quarter.GetLength(0);
@@ -102,7 +109,10 @@ public class LevelGenerator : MonoBehaviour
 
         return fullMap;
     }
-
+    
+    /***
+     * Place every tiles according to the full map without rotation 
+     */
     private void GenerateLevel()
     {
         for (int row = 0; row < fullMap.GetLength(0); row++)
@@ -121,7 +131,10 @@ public class LevelGenerator : MonoBehaviour
             }
         }
     }
-
+    
+    /***
+     * After tile placing and rotation, I spawn the power pellet at correct place
+     */
     private void SpawnPowerPellet()
     {
         for (int row = 0; row < fullMap.GetLength(0); row++)
@@ -137,7 +150,7 @@ public class LevelGenerator : MonoBehaviour
         }
     }
     
-    //Mimic rule tile behaviour
+    //Mimic rule tile behaviour for corner walls
     private Matrix4x4 GetCornerRotation(TileSurround surround, int mapValue, int surroundWallValue)
     {
         bool leftIsWallOrSame = surround.Left == surroundWallValue || surround.Left == mapValue;
@@ -209,7 +222,7 @@ public class LevelGenerator : MonoBehaviour
         return Matrix4x4.identity;
     }
 
-    //Mimic rule tile behaviour
+    //Mimic rule tile behaviour for straight walls
     private Matrix4x4 GetWallRotation(TileSurround surround, int mapValue, int surroundCornerValue)
     {
         bool leftIsWallOrSame = surround.Left == surroundCornerValue || surround.Left == mapValue || surround.Left == 7 || surround.Left == 8;
@@ -236,6 +249,9 @@ public class LevelGenerator : MonoBehaviour
         return Matrix4x4.identity;
     }
     
+    /***
+     * Because the T junction is not symmetric, so I have to both rotate and flip it 
+     */
     private Matrix4x4 GetTJunctionRotation(TileSurround surround)
     {
         //one end outer wall, another end inner wall
@@ -309,7 +325,10 @@ public class LevelGenerator : MonoBehaviour
         // fallback: identity
         return Matrix4x4.identity;
     }
-
+    
+    /***
+     * Return the correct rotation for each cell, default is no rotation
+     */
     private Matrix4x4 GetTileRotation(TileSurround surround, int mapValue)
     {
         switch (mapValue)
@@ -322,7 +341,10 @@ public class LevelGenerator : MonoBehaviour
             default: return Matrix4x4.identity;
         }
     }
-
+    
+    /***
+     * Get the surround tiles of fullMap[row, col], assign -1 to non-existing tiles that exceed fullMap bound
+     */
     private TileSurround GetTileSurround(int row, int col)
     {
         int rows = fullMap.GetLength(0);
@@ -362,7 +384,10 @@ public class LevelGenerator : MonoBehaviour
             }
         }
     }
-
+    
+    /***
+     * Map the number with the actual tile
+     */
     private TileBase GetTileFromValue(int value)
     {
         switch (value)

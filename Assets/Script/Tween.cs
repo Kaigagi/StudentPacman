@@ -19,16 +19,4 @@ public class Tween
         StartTime = startTime;
         Duration = duration;
     }
-
-    public bool Equals(Tween other)
-    {
-        if (other == null) return false;
-
-        return Target == other.Target &&
-               StartPos == other.StartPos &&
-               EndPos == other.EndPos &&
-               Mathf.Approximately(StartTime, other.StartTime) &&
-               Mathf.Approximately(Duration, other.Duration);
-    }
-
 }

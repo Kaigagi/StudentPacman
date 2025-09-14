@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+/***
+ * Handle Game objects modification, scene modification
+ */
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private Grid level1; // Existing grid to delete
