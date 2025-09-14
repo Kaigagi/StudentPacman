@@ -24,11 +24,7 @@ public class GameManager : MonoBehaviour
         grid.cellLayout = GridLayout.CellLayout.Rectangle;
         grid.cellSize = new Vector3(1, 1, 0);
         
-        levelGenerator.OuterWall = CreateTilemap(gridGO.transform, "OutterWall", 0);
-        levelGenerator.InnerWall = CreateTilemap(gridGO.transform, "InnerWall", 1);
-        levelGenerator.Door = CreateTilemap(gridGO.transform, "Door", 2);
-        levelGenerator.Road = CreateTilemap(gridGO.transform, "Road", 3);
-        levelGenerator.Other = CreateTilemap(gridGO.transform, "Other", 4);
+        levelGenerator.TileMap = CreateTilemap(gridGO.transform, "TileMap", 1);
     }
 
     private Tilemap CreateTilemap(Transform parent, string name, int orderInLayer)

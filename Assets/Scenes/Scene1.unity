@@ -9425,6 +9425,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37f3cb17258a92438db55a7764ea7a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  level1: {fileID: 1577822613}
 --- !u!114 &1202734289
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9437,6 +9438,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a0b98b5176f2d443af9d7066fa177ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OuterCorner: {fileID: 11400000, guid: 5e2feae7375733a43b2bbd188b424a8a, type: 2}
+  OuterWall: {fileID: 11400000, guid: b16a5d9b13da8134897a0506f06fe38d, type: 2}
+  InnerCorner: {fileID: 11400000, guid: ed64bf0bea6938b42a4f6d7974ce8bb9, type: 2}
+  InnerWall: {fileID: 11400000, guid: 09ecd50dd47a0a044b897225b64cacde, type: 2}
+  Door: {fileID: 11400000, guid: d439d4c3d866e7e4a9d409a344e890e2, type: 2}
+  EmptyRoadTile: {fileID: 11400000, guid: e0c60b2c3e1d1654a9f0e67a906c9dd3, type: 2}
+  PelletRoadTile: {fileID: 11400000, guid: b03e3a4c4228a0f478ad8cf344917088, type: 2}
+  TJunction: {fileID: 11400000, guid: 254dd80df5f28654699dab559896f345, type: 2}
 --- !u!1 &1408605176
 GameObject:
   m_ObjectHideFlags: 0
