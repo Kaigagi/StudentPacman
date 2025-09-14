@@ -17,7 +17,8 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField] private Tile EmptyRoadTile;
     [SerializeField] private Tile PelletRoadTile;
     [SerializeField] private Tile TJunction;
-
+    [SerializeField] private GameObject powerPellet;
+    
     private int[,] levelMap =
     {
         {1,2,2,2,2,2,2,2,2,2,2,2,2,7},
@@ -41,12 +42,13 @@ public class LevelGenerator : MonoBehaviour
     
     //First generate full map from 1 quarter
     //Then Place all the tiles in
-    //Finally, loop through the full map again to rotate tiles
+    //Finally, loop through the full map again to rotate tiles, then spawn the power pellets
     private void Start()
     {
         fullMap = GenerateFullMap(levelMap);
         GenerateLevel();
         RotateTiles();
+        SpawnPowerPellet();
     }
     
     void PrintMap(int[,] map)
@@ -71,7 +73,7 @@ public class LevelGenerator : MonoBehaviour
         int cols = quarter.GetLength(1);
 
         // The final map will be double in both directions
-        int[,] fullMap = new int[rows * 2, cols * 2];
+        int[,] fullMap = new int[rows * 2 - 1, cols * 2];
 
         // Fill the top-left quarter (original)
         for (int r = 0; r < rows; r++)
@@ -115,6 +117,21 @@ public class LevelGenerator : MonoBehaviour
                     // Unity's tilemap coordinates: col = x, row = y
                     Vector3Int position = new Vector3Int(col, -row, 0); 
                     TileMap.SetTile(position, tile);
+                }
+            }
+        }
+    }
+
+    private void SpawnPowerPellet()
+    {
+        for (int row = 0; row < fullMap.GetLength(0); row++)
+        {
+            for (int col = 0; col < fullMap.GetLength(1); col++)
+            {
+                if (fullMap[row, col] == 6)
+                {
+                    Vector3Int position = new Vector3Int(col, -row, 0);
+                    Instantiate(powerPellet, TileMap.GetCellCenterWorld(position), Quaternion.identity);
                 }
             }
         }
@@ -195,16 +212,101 @@ public class LevelGenerator : MonoBehaviour
     //Mimic rule tile behaviour
     private Matrix4x4 GetWallRotation(TileSurround surround, int mapValue, int surroundCornerValue)
     {
-        bool leftIsWallOrSame = surround.Left == surroundCornerValue || surround.Left == mapValue;
-        bool rightIsWallOrSame = surround.Right == surroundCornerValue || surround.Right == mapValue;
-        bool topIsWallOrSame = surround.Top == surroundCornerValue || surround.Top == mapValue;
-        bool downIsWallOrSame = surround.Down == surroundCornerValue || surround.Down == mapValue;
-
+        bool leftIsWallOrSame = surround.Left == surroundCornerValue || surround.Left == mapValue || surround.Left == 7 || surround.Left == 8;
+        bool rightIsWallOrSame = surround.Right == surroundCornerValue || surround.Right == mapValue || surround.Right == 7 || surround.Right == 8;;
+        bool topIsWallOrSame = surround.Top == surroundCornerValue || surround.Top == mapValue || surround.Top == 7 || surround.Top == 8;;
+        bool downIsWallOrSame = surround.Down == surroundCornerValue || surround.Down == mapValue || surround.Down == 7 || surround.Down == 8;;
+        
+        //check case constrainted with 3 direction
+        if (leftIsWallOrSame && rightIsWallOrSame)
+        {
+            return Matrix4x4.Rotate(Quaternion.Euler(0, 0, -90));
+        }
+        
+        if (topIsWallOrSame && downIsWallOrSame)
+        {
+            return Matrix4x4.Rotate(Quaternion.Euler(0, 0, 0));
+        }
+        
         if (leftIsWallOrSame || rightIsWallOrSame)
         {
             return Matrix4x4.Rotate(Quaternion.Euler(0, 0, -90));
         }
         
+        return Matrix4x4.identity;
+    }
+    
+    private Matrix4x4 GetTJunctionRotation(TileSurround surround)
+    {
+        //one end outer wall, another end inner wall
+        //Outer on the right
+        if ((surround.Right == 2 || surround.Right == 1)&&(surround.Down == 3 || surround.Down == 4))
+        {
+            return Matrix4x4.Rotate(Quaternion.Euler(0, 0, 0));
+        }
+        
+        //Flip y
+        if ((surround.Right == 2 || surround.Right == 1)&&(surround.Top == 3 || surround.Top == 4))
+        {
+            return Matrix4x4.TRS(
+                Vector3.zero, 
+                Quaternion.Euler(0, 0, 0),
+                new Vector3(1, -1, 1)  
+            );
+        }
+        
+        //-------------------------------------------
+        //Outer Down
+        if ((surround.Down == 2 || surround.Down == 1)&&(surround.Left == 3 || surround.Left == 4))
+        {
+            return Matrix4x4.Rotate(Quaternion.Euler(0, 0, -90));
+        }
+        
+        //Flip x
+        if ((surround.Down == 2 || surround.Down == 1)&&(surround.Right == 3 || surround.Right == 4))
+        {
+            return Matrix4x4.TRS(
+                Vector3.zero, 
+                Quaternion.Euler(0, 0, -90),
+                new Vector3(-1, 1, 1)  
+            );
+        }
+        
+        //-------------------------------------------
+        //Outer Left
+        if ((surround.Left == 2 || surround.Left == 1)&&(surround.Top == 3 || surround.Top == 4))
+        {
+            return Matrix4x4.Rotate(Quaternion.Euler(0, 0, -180));
+        }
+        
+        //flip y
+        if ((surround.Left == 2 || surround.Left == 1)&&(surround.Down == 3 || surround.Down == 4))
+        {
+            return Matrix4x4.TRS(
+                Vector3.zero, 
+                Quaternion.Euler(0, 0, -180),
+                new Vector3(1, -1, 1)  
+            );
+        }
+        
+        //-------------------------------------------
+        //Outer Top
+        if ((surround.Top == 2 || surround.Top == 1)&&(surround.Right == 3 || surround.Right == 4))
+        {
+            return Matrix4x4.Rotate(Quaternion.Euler(0, 0, -270));
+        }
+        
+        //handle flip x
+        if ((surround.Top == 2 || surround.Top == 1)&&(surround.Left == 3 || surround.Left == 4))
+        {
+            return Matrix4x4.TRS(
+                Vector3.zero, 
+                Quaternion.Euler(0, 0, -270),
+                new Vector3(-1, 1, 1)   // scale X by -1
+            );
+        }
+
+        // fallback: identity
         return Matrix4x4.identity;
     }
 
@@ -216,6 +318,7 @@ public class LevelGenerator : MonoBehaviour
             case 3: return GetCornerRotation(surround, 3, 4);
             case 2: return GetWallRotation(surround, 2, 1);
             case 4: return GetWallRotation(surround, 4, 3);
+            case 7: return GetTJunctionRotation(surround);
             default: return Matrix4x4.identity;
         }
     }

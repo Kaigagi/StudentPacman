@@ -25,6 +25,8 @@ public class GameManager : MonoBehaviour
         grid.cellSize = new Vector3(1, 1, 0);
         
         levelGenerator.TileMap = CreateTilemap(gridGO.transform, "TileMap", 1);
+        //Align the generated level fit the camera
+        levelGenerator.TileMap.transform.position =  new Vector3(-3, 4.3f, 0);
     }
 
     private Tilemap CreateTilemap(Transform parent, string name, int orderInLayer)
